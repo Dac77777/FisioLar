@@ -1,0 +1,13 @@
+import React from 'react';
+
+const Gamification: React.FC = () => {
+    return (
+        <div className="gamification-container">
+            <h1>Gamification</h1>
+            <p>Explore your progress and achievements!</p>
+            {/* Additional gamification features will be implemented here */}
+        </div>
+    );
+};
+
+export default Gamification;

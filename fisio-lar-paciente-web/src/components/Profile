@@ -1,0 +1,13 @@
+import React from 'react';
+
+const Profile: React.FC = () => {
+    return (
+        <div className="profile-container">
+            <h1>Meu Perfil</h1>
+            <p>Gerencie suas informações pessoais e preferências.</p>
+            {/* Adicione aqui os componentes e funcionalidades para edição de perfil */}
+        </div>
+    );
+};
+
+export default Profile;

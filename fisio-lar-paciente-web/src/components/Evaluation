@@ -1,0 +1,80 @@
+import React, { useState } from 'react';
+
+const Evaluation: React.FC = () => {
+    const [painAreas, setPainAreas] = useState<string[]>([]);
+    const [painScale, setPainScale] = useState<number[]>([]);
+    const [limitations, setLimitations] = useState<string>('');
+    const [injuryHistory, setInjuryHistory] = useState<string>('');
+
+    const handlePainAreaChange = (area: string) => {
+        setPainAreas(prev => 
+            prev.includes(area) ? prev.filter(a => a !== area) : [...prev, area]
+        );
+    };
+
+    const handlePainScaleChange = (areaIndex: number, value: number) => {
+        const updatedPainScale = [...painScale];
+        updatedPainScale[areaIndex] = value;
+        setPainScale(updatedPainScale);
+    };
+
+    const handleSubmit = () => {
+        // Logic to handle submission of evaluation data
+        console.log({
+            painAreas,
+            painScale,
+            limitations,
+            injuryHistory
+        });
+    };
+
+    return (
+        <div className="evaluation-container">
+            <h2>Avaliação Inicial</h2>
+            <div>
+                <h3>Selecione as áreas doloridas:</h3>
+                {/* Example areas, this should be dynamic */}
+                {['Cabeça', 'Ombro', 'Costas', 'Joelho'].map((area, index) => (
+                    <div key={index}>
+                        <input 
+                            type="checkbox" 
+                            onChange={() => handlePainAreaChange(area)} 
+                        />
+                        {area}
+                    </div>
+                ))}
+            </div>
+            <div>
+                <h3>Escala de dor (0-10):</h3>
+                {painAreas.map((area, index) => (
+                    <div key={index}>
+                        <label>{area}</label>
+                        <input 
+                            type="number" 
+                            min="0" 
+                            max="10" 
+                            onChange={(e) => handlePainScaleChange(index, Number(e.target.value))} 
+                        />
+                    </div>
+                ))}
+            </div>
+            <div>
+                <h3>Limitações de movimento:</h3>
+                <textarea 
+                    value={limitations} 
+                    onChange={(e) => setLimitations(e.target.value)} 
+                />
+            </div>
+            <div>
+                <h3>Histórico de lesões:</h3>
+                <textarea 
+                    value={injuryHistory} 
+                    onChange={(e) => setInjuryHistory(e.target.value)} 
+                />
+            </div>
+            <button onClick={handleSubmit}>Enviar Avaliação</button>
+        </div>
+    );
+};
+
+export default Evaluation;

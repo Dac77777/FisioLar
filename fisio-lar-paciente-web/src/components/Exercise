@@ -1,0 +1,13 @@
+import React from 'react';
+
+const Exercise: React.FC = () => {
+    return (
+        <div className="exercise-container">
+            <h1>Exercícios</h1>
+            <p>Selecione um exercício para começar.</p>
+            {/* Aqui você pode adicionar a lógica para listar e executar os exercícios */}
+        </div>
+    );
+};
+
+export default Exercise;

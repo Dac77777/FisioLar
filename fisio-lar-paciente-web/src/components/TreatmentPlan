@@ -1,0 +1,12 @@
+import React from 'react';
+
+const TreatmentPlan: React.FC = () => {
+    return (
+        <div className="treatment-plan">
+            <h1>Plano de Tratamento</h1>
+            {/* Aqui você pode adicionar a lógica para exibir o plano de tratamento do paciente */}
+        </div>
+    );
+};
+
+export default TreatmentPlan;
